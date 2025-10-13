@@ -60,7 +60,23 @@ object GBSwaggerResources: TGBSwaggerResources
       '        plugins: ['
       '          SwaggerUIBundle.plugins.DownloadUrl'
       '        ],'
-      '        layout: "StandaloneLayout"'
+      '        layout: "StandaloneLayout",'
+      '        operationsSorter: function (a, b) {'
+      '        const order = {'
+      
+        '            '#39'get'#39': '#39'0'#39', '#39'post'#39': '#39'1'#39', '#39'patch'#39': '#39'2'#39', '#39'put'#39': '#39'3'#39', '#39 +
+        'delete'#39': '#39'4'#39','
+      
+        '            '#39'head'#39': '#39'5'#39', '#39'options'#39': '#39'6'#39', '#39'connect'#39': '#39'7'#39', '#39'trace'#39 +
+        ': '#39'8'#39
+      '        };'
+      '        return ('
+      
+        '            order[a.get("method")].localeCompare(order[b.get("me' +
+        'thod")])'
+      '            || a.get("path").localeCompare(b.get("path"))'
+      '        );'
+      '    }'
       '      })'
       '      // End Swagger UI call region'
       ''
